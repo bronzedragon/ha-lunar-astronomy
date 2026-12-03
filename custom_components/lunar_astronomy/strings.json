@@ -1,0 +1,13 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Lunar Astronomy",
+        "description": "Calculate lunar events using Home Assistant's configured location and time zone. First setup may download the DE440s ephemeris."
+      }
+    },
+    "abort": {
+      "already_configured": "Lunar Astronomy is already configured."
+    }
+  }
+}
