@@ -1,11 +1,20 @@
-name: Classification tests
+name: Lunar astronomy tests
 on: [push, pull_request]
 jobs:
   test:
     runs-on: ubuntu-latest
+    env:
+      LUNAR_EPHEMERIS_DIR: ${{ runner.temp }}/lunar-ephemeris
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
+      - run: pip install -r requirements-dev.txt
+      - uses: actions/cache@v4
+        with:
+          path: ${{ env.LUNAR_EPHEMERIS_DIR }}
+          key: de440s-v1
+      - name: Provision DE440s
+        run: python -c 'import os; from skyfield.api import Loader; Loader(os.environ["LUNAR_EPHEMERIS_DIR"], verbose=False)("de440s.bsp")'
       - run: python -m unittest discover -s tests -v
