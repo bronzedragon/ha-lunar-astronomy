@@ -1,6 +1,6 @@
 """Lunar Astronomy Home Assistant integration."""
 
-PLATFORMS = ["sensor"]
+PLATFORMS = ["sensor", "calendar"]
 
 async def async_setup_entry(hass, entry):
     from homeassistant.exceptions import ConfigEntryNotReady
