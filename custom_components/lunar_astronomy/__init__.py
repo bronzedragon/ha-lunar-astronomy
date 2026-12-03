@@ -1,10 +1,9 @@
 """Lunar Astronomy Home Assistant integration."""
-from homeassistant.const import Platform
-from homeassistant.exceptions import ConfigEntryNotReady
 
-PLATFORMS = [Platform.SENSOR]
+PLATFORMS = ["sensor"]
 
 async def async_setup_entry(hass, entry):
+    from homeassistant.exceptions import ConfigEntryNotReady
     from .engine import Engine
     from .coordinator import LunarCoordinator
     try:
