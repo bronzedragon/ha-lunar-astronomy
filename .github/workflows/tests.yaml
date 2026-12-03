@@ -3,14 +3,14 @@ on: [push, pull_request]
 jobs:
   test:
     runs-on: ubuntu-latest
-    env:
-      LUNAR_EPHEMERIS_DIR: ${{ runner.temp }}/lunar-ephemeris
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
       - run: pip install -r requirements-dev.txt
+      - name: Configure ephemeris directory
+        run: echo "LUNAR_EPHEMERIS_DIR=$RUNNER_TEMP/lunar-ephemeris" >> "$GITHUB_ENV"
       - uses: actions/cache@v4
         with:
           path: ${{ env.LUNAR_EPHEMERIS_DIR }}
